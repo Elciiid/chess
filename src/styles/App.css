@@ -1,0 +1,494 @@
+/* src/styles/App.css */
+
+:root {
+  --bg-color: #000000;       /* Pure Black */
+  --panel-bg: #111111;       /* Very Dark Grey for panels */
+  --accent-color: #ec4899;   /* Hot Pink */
+  --accent-glow: rgba(236, 72, 153, 0.5);
+  --text-color: #ffffff;     /* White */
+  
+  --success-color: #4ade80;  /* Green */
+  --danger-color: #f43f5e;   /* Red/Rose */
+  --warning-color: #fbbf24;  /* Gold */
+  
+  --glass-border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-color);
+  overflow: hidden; 
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  /* Subtle gradient: Black center to slightly lighter black corners */
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  margin-bottom: 1.5rem;
+  font-size: 3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  
+  /* Pink Gradient Text */
+  background: linear-gradient(to right, #ec4899, #f472b6, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* Pink Glow */
+  text-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
+}
+
+/* --- START SCREEN --- */
+.start-screen {
+  background: rgba(17, 17, 17, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 50px;
+  border-radius: 16px;
+  border: var(--glass-border);
+  text-align: center;
+  box-shadow: 0 0 40px rgba(236, 72, 153, 0.15); /* Pink shadow */
+  animation: fadeIn 0.5s ease-out;
+  min-width: 400px;
+}
+
+.start-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.difficulty-select {
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  
+  /* Pink Theme Styling */
+  background-color: #000000;
+  border: 2px solid #ec4899; 
+  color: white;
+  
+  margin-bottom: 20px;
+  cursor: pointer;
+  width: 100%;
+  outline: none;
+  transition: all 0.3s ease;
+  text-align: center; /* Centers text like the input box */
+  
+  /* Modern Clean Look (Removes default ugly browser arrow) */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* Adds a custom SVG arrow (White) */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+}
+
+.difficulty-select:hover {
+  background-color: #111;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.3); /* Soft pink glow */
+  border-color: #f472b6;
+}
+
+.difficulty-select:focus {
+  border-color: #f472b6; 
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.5); /* Stronger glow */
+}
+
+/* Style the dropdown options (standard select options are hard to style, but this helps) */
+.difficulty-select option {
+  background-color: #000;
+  color: white;
+  padding: 10px;
+}
+/* --- INPUT FIELD --- */
+.room-input {
+  width: 400px; 
+  padding: 12px;
+  margin: 0 auto 20px auto;
+  display: block; 
+  
+  background-color: #000000;
+  border: 2px solid #333;
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.room-input:focus {
+  border-color: #f472b6; 
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+}
+/* --- GAME AREA --- */
+.game-area {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: stretch;
+  justify-content: center;
+  height: 600px; 
+}
+
+.board-wrapper {
+  width: 600px;
+  height: 600px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+  border: 4px solid #222;
+}
+
+/* --- SIDEBAR --- */
+.history-sidebar {
+  width: 320px;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.history-title {
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #333;
+  font-size: 1.2rem;
+  color: var(--accent-color); /* Pink Title */
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* --- SCROLLBAR --- */
+.history-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-track { background: #000; }
+.history-list::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+.history-list::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+/* --- MOVE CARDS --- */
+.history-item {
+  background: #1a1a1a;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border-left: 3px solid #444; 
+  animation: slideIn 0.3s ease-out;
+}
+
+.history-item:hover {
+  background: #222;
+}
+
+.move-header {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.analysis-text {
+  font-size: 12px;
+  display: block;
+  font-weight: 500;
+}
+
+/* --- STATUS COLORS --- */
+.good-move { border-left-color: var(--success-color) !important; }
+.good-move .analysis-text { color: var(--success-color); }
+
+.bad-move { border-left-color: var(--danger-color) !important; }
+.bad-move .analysis-text { color: var(--warning-color); } /* Gold text for suggestion */
+
+.ai-move { border-left-color: #666 !important; }
+.ai-move .analysis-text { color: #888; font-style: italic; }
+
+/* --- CAPTURED PIECES --- */
+.captured-area {
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.captured-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  height: 24px;
+}
+
+.player-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #888;
+  width: 50px;
+}
+
+.score-diff {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #333;
+  color: white;
+}
+.score-diff.winning { color: var(--success-color); }
+
+/* Pieces */
+.piece-w { color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+.piece-b { color: #444; text-shadow: 0 0 1px #000; } /* Dark grey for visibility on black */
+
+/* --- BUTTONS --- */
+.btn {
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1); 
+}
+
+.btn-white { background: #ffffff; color: #000000; }
+.btn-random { background: var(--accent-color); color: white; box-shadow: 0 0 10px var(--accent-glow); }
+.btn-black { background: #333; color: white; border: 1px solid #555; }
+
+.btn-quit { 
+  background: #f43f5e; 
+  color: white; 
+  width: 100%; 
+  margin-top: 15px;
+}
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* The box you click */
+.dropdown-trigger {
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  background-color: #000000;
+  border: 2px solid #ec4899; /* Pink Border */
+  color: white;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropdown-trigger:hover {
+  background-color: #111;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+}
+
+/* The list that appears */
+.dropdown-menu {
+  position: absolute;
+  top: 110%; /* Just below the trigger */
+  left: 0;
+  width: 100%;
+  background-color: #000000;
+  border: 2px solid #ec4899;
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 100;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Individual options */
+.dropdown-option {
+  padding: 12px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+
+.dropdown-option:last-child {
+  border-bottom: none;
+}
+
+/* HOVER EFFECT (This is what standard <option> can't do) */
+.dropdown-option:hover {
+  background-color: #ec4899; /* Hot Pink Background */
+  color: white;
+  font-weight: bold;
+}
+
+/* Arrow Icon */
+.arrow {
+  font-size: 12px;
+  color: #ec4899;
+  margin-left: 10px;
+}
+
+/* src/styles/App.css */
+
+/* --- ACTION BUTTONS (Resign / Draw) --- */
+.action-buttons-container {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* RESIGN BUTTON */
+.btn-resign {
+  background: transparent;
+  border: 2px solid var(--accent-color); /* Pink Border */
+  color: var(--accent-color);
+  flex: 1; 
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  outline: none; /* Removes the default purple focus ring */
+}
+
+.btn-resign:hover, .btn-resign:focus {
+  background: var(--accent-color);
+  border-color: var(--accent-color); /* Forces border to stay pink */
+  color: white;
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+/* DRAW BUTTON */
+.btn-draw {
+  background: transparent;
+  border: 2px solid #fbcfe8; /* Pale Pink Border */
+  color: #fbcfe8;
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  outline: none; /* Removes default outline */
+}
+
+.btn-draw:hover, .btn-draw:focus {
+  background: #fbcfe8;
+  border-color: #fbcfe8; /* Forces border to stay pale pink */
+  color: #000;
+  box-shadow: 0 0 15px rgba(251, 207, 232, 0.5);
+  transform: translateY(-2px);
+}
+
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Dark dim background */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 50; /* Sit on top of board */
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.5s ease;
+}
+
+.game-over-box {
+  background: #111;
+  border: 2px solid var(--accent-color);
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(236, 72, 153, 0.3);
+  max-width: 400px;
+}
+
+.game-over-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+}
+
+.title-win { 
+  color: var(--success-color); 
+  text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+}
+.title-lose { 
+  color: var(--danger-color); 
+  text-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+}
+.title-draw { 
+  color: #fbbf24; /* Gold */
+  text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+.game-over-reason {
+  color: #aaa;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.book-move {
+  border-left-color: #38bdf8 !important; /* Cyan */
+}
+.book-move .analysis-text {
+  color: #38bdf8;
+  font-weight: bold;
+}
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
