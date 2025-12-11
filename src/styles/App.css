@@ -1,15 +1,14 @@
-/* src/styles/App.css */
 
 :root {
-  --bg-color: #000000;       /* Pure Black */
-  --panel-bg: #111111;       /* Very Dark Grey for panels */
-  --accent-color: #ec4899;   /* Hot Pink */
+  --bg-color: #000000;       
+  --panel-bg: #111111;       
+  --accent-color: #ec4899;   
   --accent-glow: rgba(236, 72, 153, 0.5);
-  --text-color: #ffffff;     /* White */
+  --text-color: #ffffff;     
   
-  --success-color: #4ade80;  /* Green */
-  --danger-color: #f43f5e;   /* Red/Rose */
-  --warning-color: #fbbf24;  /* Gold */
+  --success-color: #4ade80;  
+  --danger-color: #f43f5e;   
+  --warning-color: #fbbf24;  
   
   --glass-border: 1px solid rgba(255, 255, 255, 0.15);
 }
@@ -28,7 +27,6 @@ html, body, #root {
 .app-container {
   width: 100vw;
   height: 100vh;
-  /* Subtle gradient: Black center to slightly lighter black corners */
   background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
   display: flex;
   flex-direction: column;
@@ -52,7 +50,6 @@ html, body, #root {
   text-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
 }
 
-/* --- START SCREEN --- */
 .start-screen {
   background: rgba(17, 17, 17, 0.85);
   backdrop-filter: blur(12px);
@@ -88,14 +85,12 @@ html, body, #root {
   width: 100%;
   outline: none;
   transition: all 0.3s ease;
-  text-align: center; /* Centers text like the input box */
+  text-align: center; 
   
-  /* Modern Clean Look (Removes default ugly browser arrow) */
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   
-  /* Adds a custom SVG arrow (White) */
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 1rem center;
@@ -104,7 +99,7 @@ html, body, #root {
 
 .difficulty-select:hover {
   background-color: #111;
-  box-shadow: 0 0 10px rgba(236, 72, 153, 0.3); /* Soft pink glow */
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.3); 
   border-color: #f472b6;
 }
 
@@ -113,13 +108,12 @@ html, body, #root {
   box-shadow: 0 0 15px rgba(236, 72, 153, 0.5); /* Stronger glow */
 }
 
-/* Style the dropdown options (standard select options are hard to style, but this helps) */
 .difficulty-select option {
   background-color: #000;
   color: white;
   padding: 10px;
 }
-/* --- INPUT FIELD --- */
+
 .room-input {
   width: 400px; 
   padding: 12px;
@@ -224,17 +218,15 @@ html, body, #root {
   font-weight: 500;
 }
 
-/* --- STATUS COLORS --- */
 .good-move { border-left-color: var(--success-color) !important; }
 .good-move .analysis-text { color: var(--success-color); }
 
 .bad-move { border-left-color: var(--danger-color) !important; }
-.bad-move .analysis-text { color: var(--warning-color); } /* Gold text for suggestion */
+.bad-move .analysis-text { color: var(--warning-color); } 
 
 .ai-move { border-left-color: #666 !important; }
 .ai-move .analysis-text { color: #888; font-style: italic; }
 
-/* --- CAPTURED PIECES --- */
 .captured-area {
   background: #000;
   border: 1px solid #333;
@@ -270,9 +262,8 @@ html, body, #root {
 
 /* Pieces */
 .piece-w { color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
-.piece-b { color: #444; text-shadow: 0 0 1px #000; } /* Dark grey for visibility on black */
+.piece-b { color: #444; text-shadow: 0 0 1px #000; } 
 
-/* --- BUTTONS --- */
 .btn {
   padding: 12px 24px;
   font-size: 14px;
@@ -308,14 +299,14 @@ html, body, #root {
   font-family: 'Inter', sans-serif;
 }
 
-/* The box you click */
+
 .dropdown-trigger {
   padding: 12px 16px;
   font-size: 16px;
   font-weight: 600;
   border-radius: 8px;
   background-color: #000000;
-  border: 2px solid #ec4899; /* Pink Border */
+  border: 2px solid #ec4899; 
   color: white;
   cursor: pointer;
   text-align: center;
@@ -330,10 +321,9 @@ html, body, #root {
   box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
 }
 
-/* The list that appears */
 .dropdown-menu {
   position: absolute;
-  top: 110%; /* Just below the trigger */
+  top: 110%; 
   left: 0;
   width: 100%;
   background-color: #000000;
@@ -345,7 +335,6 @@ html, body, #root {
   animation: fadeIn 0.2s ease-out;
 }
 
-/* Individual options */
 .dropdown-option {
   padding: 12px;
   color: #fff;
@@ -359,33 +348,27 @@ html, body, #root {
   border-bottom: none;
 }
 
-/* HOVER EFFECT (This is what standard <option> can't do) */
 .dropdown-option:hover {
-  background-color: #ec4899; /* Hot Pink Background */
+  background-color: #ec4899; 
   color: white;
   font-weight: bold;
 }
 
-/* Arrow Icon */
 .arrow {
   font-size: 12px;
   color: #ec4899;
   margin-left: 10px;
 }
 
-/* src/styles/App.css */
-
-/* --- ACTION BUTTONS (Resign / Draw) --- */
 .action-buttons-container {
   display: flex;
   gap: 12px;
   margin-top: 15px;
 }
 
-/* RESIGN BUTTON */
 .btn-resign {
   background: transparent;
-  border: 2px solid var(--accent-color); /* Pink Border */
+  border: 2px solid var(--accent-color);
   color: var(--accent-color);
   flex: 1; 
   padding: 10px;
@@ -395,21 +378,20 @@ html, body, #root {
   gap: 8px;
   transition: all 0.3s ease;
   font-weight: bold;
-  outline: none; /* Removes the default purple focus ring */
+  outline: none; 
 }
 
 .btn-resign:hover, .btn-resign:focus {
   background: var(--accent-color);
-  border-color: var(--accent-color); /* Forces border to stay pink */
+  border-color: var(--accent-color); 
   color: white;
   box-shadow: 0 0 20px var(--accent-glow);
   transform: translateY(-2px);
 }
 
-/* DRAW BUTTON */
 .btn-draw {
   background: transparent;
-  border: 2px solid #fbcfe8; /* Pale Pink Border */
+  border: 2px solid #fbcfe8; 
   color: #fbcfe8;
   flex: 1;
   padding: 10px;
@@ -419,12 +401,12 @@ html, body, #root {
   gap: 8px;
   transition: all 0.3s ease;
   font-weight: bold;
-  outline: none; /* Removes default outline */
+  outline: none; 
 }
 
 .btn-draw:hover, .btn-draw:focus {
   background: #fbcfe8;
-  border-color: #fbcfe8; /* Forces border to stay pale pink */
+  border-color: #fbcfe8; 
   color: #000;
   box-shadow: 0 0 15px rgba(251, 207, 232, 0.5);
   transform: translateY(-2px);
@@ -436,12 +418,12 @@ html, body, #root {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.85); /* Dark dim background */
+  background: rgba(0, 0, 0, 0.85); 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  z-index: 50; /* Sit on top of board */
+  z-index: 50; 
   backdrop-filter: blur(5px);
   animation: fadeIn 0.5s ease;
 }

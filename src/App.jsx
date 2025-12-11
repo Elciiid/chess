@@ -4,12 +4,10 @@ import { Chessboard } from "react-chessboard";
 import io from "socket.io-client"; 
 import "./styles/App.css";
 
-// REPLACE THIS with your specific IP Address!
-const SOCKET_URL = "http://localhost:3001"; 
+const SOCKET_URL = "http:10.30.1.120:3001"; 
 
 const socket = io.connect(SOCKET_URL);
 
-// --- CUSTOM DROPDOWN ---
 const CustomDropdown = ({ options, selected, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -80,20 +78,18 @@ export default function App() {
   const scrollToBottom = () => { messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }); };
   useEffect(() => { scrollToBottom(); }, [moveHistory]);
 
-  // --- ELO SETTINGS (No Time Limits) ---
+
   const difficulties = [
-    // Beginner: Instant, very shallow
+    
     { label: "Beginner (800 ELO)", depth: 1, skill: 1 },
     
-    // Intermediate: Quick but checks tactics
+    
     { label: "Intermediate (1200 ELO)", depth: 6, skill: 6 },
     
-    // Advanced: Solid depth, plays like a strong club player
+    
     { label: "Advanced (1800 ELO)", depth: 12, skill: 12 },
     
-    // Grandmaster: Max skill, optimized depth. 
-    // Depth 18 is usually >2800 ELO. 
-    { label: "Grandmaster (3200+)", depth: 18, skill: 20 },
+    { label: "Grandmaster (2800+)", depth: 18, skill: 20 },
   ];
 
   // --- GAME OVER LOGIC ---
@@ -349,7 +345,7 @@ export default function App() {
 
   return (
     <div className="app-container">
-      <h1 className="title">Chess Trainer Pro</h1>
+      <h1 className="title">Chess Trainer</h1>
       
       {gameStatus === "playing" && (
         <div style={{marginBottom: "15px", color: "#94a3b8", fontSize: "14px", letterSpacing: "1px"}}>
